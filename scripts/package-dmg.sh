@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Builds the release .app and wraps it in a drag-to-Applications disk image.
 #
-#   scripts/package-dmg.sh              # → build/RatioWindows.dmg
-#   SKIP_BUILD=1 scripts/package-dmg.sh # reuse an existing build/Ratio Windows.app
+#   scripts/package-dmg.sh              # → build.noindex/RatioWindows.dmg
+#   SKIP_BUILD=1 scripts/package-dmg.sh # reuse an existing build.noindex/Ratio Windows.app
 #
 # The image name has no version so the "latest release" download URL stays
 # stable for scripts/install.sh. The version lives in the app's Info.plist.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP="$ROOT/build/Ratio Windows.app"
-DMG="$ROOT/build/RatioWindows.dmg"
+APP="$ROOT/build.noindex/Ratio Windows.app"
+DMG="$ROOT/build.noindex/RatioWindows.dmg"
 
 if [[ -z "${SKIP_BUILD:-}" ]]; then
   bash "$ROOT/scripts/bundle.sh"

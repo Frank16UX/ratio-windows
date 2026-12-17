@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds Ratio Windows with SwiftPM and wraps it into a signed .app bundle.
 #
-#   scripts/bundle.sh                       # release build → build/Ratio Windows.app
+#   scripts/bundle.sh                       # release build → build.noindex/Ratio Windows.app
 #   CONFIG=debug scripts/bundle.sh          # debug build
 #   RW_VERSION=0.1.1 RW_BUILD=7 scripts/bundle.sh   # a release build
 #
@@ -12,7 +12,7 @@ set -euo pipefail
 
 CONFIG="${CONFIG:-release}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP="$ROOT/build/Ratio Windows.app"
+APP="$ROOT/build.noindex/Ratio Windows.app"
 IDENTITY="${RW_SIGN_IDENTITY:-Ratio Windows Development}"
 
 echo "▸ Building ($CONFIG)…"

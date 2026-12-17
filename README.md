@@ -53,8 +53,9 @@ You need the Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
 make cert   # once per machine: creates a stable local signing identity
-make run    # builds "build/Ratio Windows.app" and launches it
+make run    # builds "build.noindex/Ratio Windows.app" and launches it
 make test   # checks the sizing math
+make install  # builds and installs into /Applications, without publishing a release
 ```
 
 `make help` lists the rest (`dmg`, `release`, `ci-secrets`).

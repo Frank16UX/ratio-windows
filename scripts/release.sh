@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publishes a GitHub release with build/RatioWindows.dmg attached.
+# Publishes a GitHub release with build.noindex/RatioWindows.dmg attached.
 #
 #   scripts/release.sh
 #
@@ -13,8 +13,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP="$ROOT/build/Ratio Windows.app"
-DMG="$ROOT/build/RatioWindows.dmg"
+APP="$ROOT/build.noindex/Ratio Windows.app"
+DMG="$ROOT/build.noindex/RatioWindows.dmg"
 IDENTITY="${RW_SIGN_IDENTITY:-Ratio Windows Development}"
 
 command -v gh >/dev/null || { echo "✗ GitHub CLI not found (brew install gh)" >&2; exit 1; }
