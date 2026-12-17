@@ -23,6 +23,10 @@ if [[ -n "$(git -C "$ROOT" status --porcelain --untracked-files=no)" ]]; then
   exit 1
 fi
 
+# Tags made by `gh release create` exist only on GitHub until fetched; without
+# them next-version.sh would pick a version that's already released.
+git -C "$ROOT" fetch --tags --quiet origin
+
 VERSION="${RW_VERSION:-$(bash "$ROOT/scripts/next-version.sh")}"
 TAG="v$VERSION"
 if gh release view "$TAG" >/dev/null 2>&1; then
