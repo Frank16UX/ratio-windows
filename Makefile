@@ -2,7 +2,7 @@
 
 APP := build/Ratio Windows.app
 
-.PHONY: help build test app debug-app run dmg release ci-secrets cert icon clean
+.PHONY: help build test app debug-app run dmg release ci-secrets cert clean
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -34,9 +34,6 @@ ci-secrets: ## Give the release workflow the signing identity (once)
 
 cert: ## Create the local signing identity (once per machine)
 	bash scripts/create-dev-cert.sh
-
-icon: ## Regenerate Resources/AppIcon.icns
-	swift scripts/make-icon.swift
 
 clean: ## Remove build output
 	rm -rf .build build

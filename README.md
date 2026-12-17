@@ -78,4 +78,5 @@ Every release must be signed with the same "Ratio Windows Development" identity.
 - `Sources/RatioCore`: the sizing math, with no AppKit in it.
 - `Sources/RatioWindows`: the menu bar app (Accessibility, shortcuts, menu).
 - `Sources/ratio-selftest`: a quick check of the math.
+- `Resources/AppIcon.svg`: the app icon's source, designed by Frank. `Resources/AppIcon.icns` is exported from it (rendered at 824 px on the 1024 px macOS icon grid).
 - `scripts/`: building the `.app` and DMG, signing, releasing, and the one-line installer.
