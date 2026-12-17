@@ -1,0 +1,63 @@
+# Ratio Windows
+
+A small macOS menu bar app that sizes any window to an aspect ratio (16:9, 9:16, 4:3, 3:4, 1:1), makes it as big as the screen allows, and keeps that ratio when you resize it.
+
+It was built for recording on an ultrawide monitor: put the app you are presenting in a 16:9 window on one side, keep your notes on the other, and pick that window in your screen recorder. No cropping, no measuring.
+
+## What it does
+
+- **Fit to a ratio.** Resizes the front window to the largest size with that ratio on its screen. On a 3440×1440 display, 16:9 comes out at about 2515×1415 (the full usable height). The window stays on the side it was already on (left, center or right).
+- **Keep the ratio.** A fitted window is locked. Drag any edge or corner and, when you let go, it snaps back to the ratio. The edge you dragged wins.
+- **Move it around.** Left, center, right, and next display. A locked window refills the height of the new spot with its ratio. An unlocked window keeps its size.
+
+## Shortcuts
+
+All of them use **Control + Option + Shift**, so they don't clash with Rectangle's defaults.
+
+| Shortcut | Action |
+| --- | --- |
+| ⌃⌥⇧ 1 | Fit to 16:9 |
+| ⌃⌥⇧ 2 | Fit to 9:16 |
+| ⌃⌥⇧ 3 | Fit to 4:3 |
+| ⌃⌥⇧ 4 | Fit to 3:4 |
+| ⌃⌥⇧ 5 | Fit to 1:1 |
+| ⌃⌥⇧ 0 | Unlock the front window |
+| ⌃⌥⇧ ← | Move to the left |
+| ⌃⌥⇧ C | Move to the center |
+| ⌃⌥⇧ → | Move to the right |
+| ⌃⌥⇧ N | Move to the next display |
+
+Everything is also in the menu bar icon's menu.
+
+## Build and run
+
+You need macOS 13 or later and the Xcode Command Line Tools (`xcode-select --install`). Full Xcode is not needed.
+
+```sh
+./scripts/build-app.sh --open
+```
+
+That builds `build/Ratio Windows.app` and launches it. Drag it to Applications if you want to keep it.
+
+The first time it runs, macOS asks you to allow Ratio Windows under **System Settings → Privacy & Security → Accessibility**. Switch it on. Without it, the app cannot move other windows.
+
+To check the sizing math on its own:
+
+```sh
+swift run ratio-selftest
+```
+
+## Limits worth knowing
+
+- **The ratio is restored after you let go, not during the drag.** macOS has no public way for one app to constrain another app's window while it is being resized. The app watches for resize events through the Accessibility API and corrects the window once the mouse button comes up. Correcting mid-drag would make the window shake.
+- **The ratio covers the whole window, title bar included.** That matches what a recorder captures when you pick a window.
+- **Some apps won't take an exact size.** Terminals snap to whole character cells and some apps have a minimum width. You get the closest size the app accepts.
+- **Rebuilding resets the permission.** The build is signed ad hoc, so each rebuild looks like a new app to macOS. If the app stops working after a rebuild, remove it from the Accessibility list and add it again, or run `tccutil reset Accessibility local.ratiowindows.app`.
+- **Locks don't survive a restart** of Ratio Windows or of the locked app.
+
+## Project layout
+
+- `Sources/RatioCore`: the sizing math, with no AppKit in it.
+- `Sources/RatioWindows`: the menu bar app (Accessibility, shortcuts, menu).
+- `Sources/ratio-selftest`: a quick check of the math.
+- `scripts/build-app.sh`: wraps the build into a `.app`.
