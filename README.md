@@ -29,30 +29,48 @@ All of them use **Control + Option + Shift**, so they don't clash with Rectangle
 
 Everything is also in the menu bar icon's menu.
 
-## Build and run
+## Install
 
-You need macOS 13 or later and the Xcode Command Line Tools (`xcode-select --install`). Full Xcode is not needed.
+No Xcode needed. Paste this in Terminal (installs or updates to the latest release):
 
-```sh
-./scripts/build-app.sh --open
+```bash
+curl -fsSL https://raw.githubusercontent.com/Frank16UX/ratio-windows/main/scripts/install.sh | bash
 ```
 
-That builds `build/Ratio Windows.app` and launches it. Drag it to Applications if you want to keep it.
+Or download **RatioWindows.dmg** from [Releases](https://github.com/Frank16UX/ratio-windows/releases/latest) and drag the app to Applications. The app isn't notarized by Apple, so the first launch from the DMG is blocked: open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** (or run `xattr -dr com.apple.quarantine "/Applications/Ratio Windows.app"`). The Terminal installer doesn't need this step.
 
-The first time it runs, macOS asks you to allow Ratio Windows under **System Settings → Privacy & Security → Accessibility**. Switch it on. Without it, the app cannot move other windows.
+Needs an Apple Silicon Mac with macOS 13 or later.
 
-To check the sizing math on its own:
+## First run
 
-```sh
-swift run ratio-selftest
+1. The aspect ratio icon appears in the menu bar.
+2. macOS asks you to allow Ratio Windows under **System Settings → Privacy & Security → Accessibility**. Switch it on. Without it, the app can't move other windows.
+3. Click any window, press **⌃⌥⇧ 1**, and it becomes 16:9 at full height.
+
+## Build from source
+
+You need the Xcode Command Line Tools (`xcode-select --install`).
+
+```bash
+make cert   # once per machine: creates a stable local signing identity
+make run    # builds "build/Ratio Windows.app" and launches it
+make test   # checks the sizing math
 ```
+
+`make help` lists the rest (`dmg`, `release`, `ci-secrets`).
+
+## Releases
+
+Every push to `main` that changes code publishes a new release through GitHub Actions, once the signing identity has been handed to the workflow with `make ci-secrets` (run it once, on the Mac that has it). Until then, publish from that Mac with `make release`. Patch versions go up on their own; for a bigger jump, raise `CFBundleShortVersionString` in `Resources/Info.plist`.
+
+Every release must be signed with the same "Ratio Windows Development" identity. macOS ties the Accessibility permission to that signature, so a release signed differently would make everyone turn the permission on again.
 
 ## Limits worth knowing
 
 - **The ratio is restored after you let go, not during the drag.** macOS has no public way for one app to constrain another app's window while it is being resized. The app watches for resize events through the Accessibility API and corrects the window once the mouse button comes up. Correcting mid-drag would make the window shake.
 - **The ratio covers the whole window, title bar included.** That matches what a recorder captures when you pick a window.
 - **Some apps won't take an exact size.** Terminals snap to whole character cells and some apps have a minimum width. You get the closest size the app accepts.
-- **Rebuilding resets the permission.** The build is signed ad hoc, so each rebuild looks like a new app to macOS. If the app stops working after a rebuild, remove it from the Accessibility list and add it again, or run `tccutil reset Accessibility local.ratiowindows.app`.
+- **An ad-hoc build loses the permission.** Without `make cert`, each build is signed ad hoc and looks like a new app to macOS. If the app stops moving windows after a rebuild, remove it from the Accessibility list and add it again, or run `tccutil reset Accessibility com.franklinperez.RatioWindows`.
 - **Locks don't survive a restart** of Ratio Windows or of the locked app.
 
 ## Project layout
@@ -60,4 +78,4 @@ swift run ratio-selftest
 - `Sources/RatioCore`: the sizing math, with no AppKit in it.
 - `Sources/RatioWindows`: the menu bar app (Accessibility, shortcuts, menu).
 - `Sources/ratio-selftest`: a quick check of the math.
-- `scripts/build-app.sh`: wraps the build into a `.app`.
+- `scripts/`: building the `.app` and DMG, signing, releasing, and the one-line installer.

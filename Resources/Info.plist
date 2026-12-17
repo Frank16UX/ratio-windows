@@ -7,7 +7,7 @@
     <key>CFBundleExecutable</key>
     <string>RatioWindows</string>
     <key>CFBundleIdentifier</key>
-    <string>local.ratiowindows.app</string>
+    <string>com.franklinperez.RatioWindows</string>
     <key>CFBundleName</key>
     <string>Ratio Windows</string>
     <key>CFBundleDisplayName</key>
