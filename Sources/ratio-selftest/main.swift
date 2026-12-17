@@ -37,6 +37,15 @@ check("16:9 fills ultrawide height", RatioMath.largestSize(for: r169, in: ultraw
 check("9:16 on ultrawide", RatioMath.largestSize(for: AspectRatio(9, 16), in: ultrawide.size), CGSize(width: 795, height: 1415))
 check("4:3 on ultrawide", RatioMath.largestSize(for: AspectRatio(4, 3), in: ultrawide.size), CGSize(width: 1886, height: 1415))
 check("1:1 on ultrawide", RatioMath.largestSize(for: AspectRatio(1, 1), in: ultrawide.size), CGSize(width: 1415, height: 1415))
+check("16:10 on ultrawide", RatioMath.largestSize(for: AspectRatio(16, 10), in: ultrawide.size), CGSize(width: 2264, height: 1415))
+let mbp = AspectRatio.macBookPro14
+check("Macbook Pro Screen on ultrawide", RatioMath.largestSize(for: mbp, in: ultrawide.size), CGSize(width: 2178, height: 1415))
+check("Macbook Pro Screen keeps 1512x982", RatioMath.matches(CGSize(width: 1512, height: 982), mbp))
+check("Macbook Pro Screen is not 16:10", !RatioMath.matches(CGSize(width: 1512, height: 945), mbp))
+check("16:10 label", AspectRatio(16, 10).label == "16:10")
+check("Macbook Pro label", mbp.label == "Macbook Pro Screen")
+check("seven presets, one per ⌃⌥⇧ 1-7", AspectRatio.presets.count == 7)
+check("presets end with 16:10 then Macbook Pro", AspectRatio.presets[5] == AspectRatio(16, 10) && AspectRatio.presets[6] == mbp)
 // A portrait-ish area makes width the limit.
 check("16:9 on a 1000x1200 area", RatioMath.largestSize(for: r169, in: CGSize(width: 1000, height: 1200)), CGSize(width: 1000, height: 562))
 

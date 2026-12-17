@@ -15,7 +15,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private static let mods = controlKey | optionKey | shiftKey
     private static let menuMods: NSEvent.ModifierFlags = [.control, .option, .shift]
 
-    private static let ratioKeys = [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5]
+    /// One per preset, in order: ⌃⌥⇧ 1 to 7.
+    private static let ratioKeys = [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5, kVK_ANSI_6, kVK_ANSI_7]
+    private static let ratioMenuKeys = ["1", "2", "3", "4", "5", "6", "7"]
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -83,7 +85,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         menu.addItem(.separator())
 
-        for (ratio, key) in zip(AspectRatio.presets, ["1", "2", "3", "4", "5"]) {
+        for (ratio, key) in zip(AspectRatio.presets, Self.ratioMenuKeys) {
             let item = ActionItem("Fit to \(ratio.label)", key: key, mods: Self.menuMods) { [weak self] in
                 self?.controller.fit(ratio)
             }

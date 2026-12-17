@@ -5,24 +5,36 @@ import Foundation
 public struct AspectRatio: Hashable {
     public let width: Double
     public let height: Double
+    /// A friendly name shown instead of the numbers, for presets named after a device.
+    public let name: String?
 
-    public init(_ width: Double, _ height: Double) {
+    public init(_ width: Double, _ height: Double, name: String? = nil) {
         precondition(width > 0 && height > 0, "Aspect ratio parts must be positive")
         self.width = width
         self.height = height
+        self.name = name
     }
 
     /// width / height
     public var value: CGFloat { CGFloat(width / height) }
 
-    public var label: String { "\(Int(width)):\(Int(height))" }
+    /// "16:10", or the preset's name, such as "Macbook Pro Screen".
+    public var label: String { name ?? "\(Int(width)):\(Int(height))" }
 
+    /// The 14" MacBook Pro (M4) at its default scaled resolution, 1512×982 points
+    /// (3024×1964 pixels, about 1.54:1). Slightly taller than 16:10 because the
+    /// panel includes the notch area.
+    public static let macBookPro14 = AspectRatio(1512, 982, name: "Macbook Pro Screen")
+
+    /// In shortcut order: ⌃⌥⇧ 1 is the first one.
     public static let presets: [AspectRatio] = [
         AspectRatio(16, 9),
         AspectRatio(9, 16),
         AspectRatio(4, 3),
         AspectRatio(3, 4),
         AspectRatio(1, 1),
+        AspectRatio(16, 10),
+        macBookPro14,
     ]
 }
 

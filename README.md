@@ -1,6 +1,6 @@
 # Ratio Windows
 
-A small macOS menu bar app that sizes any window to an aspect ratio (16:9, 9:16, 4:3, 3:4, 1:1), makes it as big as the screen allows, and keeps that ratio when you resize it.
+A small macOS menu bar app that sizes any window to an aspect ratio (16:9, 9:16, 4:3, 3:4, 1:1, 16:10, or the shape of a 14" MacBook Pro screen), makes it as big as the screen allows, and keeps that ratio when you resize it.
 
 It was built for recording on an ultrawide monitor: put the app you are presenting in a 16:9 window on one side, keep your notes on the other, and pick that window in your screen recorder. No cropping, no measuring.
 
@@ -21,6 +21,8 @@ All of them use **Control + Option + Shift**, so they don't clash with Rectangle
 | ⌃⌥⇧ 3 | Fit to 4:3 |
 | ⌃⌥⇧ 4 | Fit to 3:4 |
 | ⌃⌥⇧ 5 | Fit to 1:1 |
+| ⌃⌥⇧ 6 | Fit to 16:10 |
+| ⌃⌥⇧ 7 | Fit to Macbook Pro Screen (1512:982, about 1.54:1) |
 | ⌃⌥⇧ 0 | Unlock the front window |
 | ⌃⌥⇧ ← | Move to the left |
 | ⌃⌥⇧ C | Move to the center |
